@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+
+
+<title>Viral Trails: Online Popularity, Recreation, and Environmental Conditions</title>
+
+<script src="site_libs/header-attrs-2.32/header-attrs.js"></script>
+<script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/flatly.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+<link href="site_libs/highlightjs-9.12.0/default.css" rel="stylesheet" />
+<script src="site_libs/highlightjs-9.12.0/highlight.js"></script>
+<script src="site_libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+<link href="site_libs/leaflet-1.3.1/leaflet.css" rel="stylesheet" />
+<script src="site_libs/leaflet-1.3.1/leaflet.js"></script>
+<link href="site_libs/leafletfix-1.0.0/leafletfix.css" rel="stylesheet" />
+<script src="site_libs/proj4-2.6.2/proj4.min.js"></script>
+<script src="site_libs/Proj4Leaflet-1.0.1/proj4leaflet.js"></script>
+<link href="site_libs/rstudio_leaflet-1.3.1/rstudio_leaflet.css" rel="stylesheet" />
+<script src="site_libs/leaflet-binding-2.2.3/leaflet.js"></script>
+<script src="site_libs/leaflet-providers-3.0.0/leaflet-providers.js"></script>
+<script src="site_libs/leaflet-providers-plugin-2.2.3/leaflet-providers-plugin.js"></script>
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+<style type="text/css">code{white-space: pre;}</style>
+<script type="text/javascript">
+if (window.hljs) {
+  hljs.configure({languages: []});
+  hljs.initHighlightingOnLoad();
+  if (document.readyState && document.readyState === "complete") {
+    window.setTimeout(function() { hljs.initHighlighting(); }, 0);
+  }
+}
+</script>
+
+
+
+
+
+
+<link rel="stylesheet" href="styles.css" type="text/css" />
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+
+
+<div class="navbar navbar-default  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">Viral Trails</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li>
+  <a href="index.html">Overview</a>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Destinations
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="half_dome.html">Half Dome (Yosemite NP, CA)</a>
+    </li>
+    <li>
+      <a href="angels_landing.html">Angels Landing (Zion NP, UT)</a>
+    </li>
+    <li>
+      <a href="the_wave.html">The Wave (Coyote Buttes North, AZ/UT)</a>
+    </li>
+    <li>
+      <a href="horseshoe_bend.html">Horseshoe Bend (Glen Canyon NRA, AZ)</a>
+    </li>
+  </ul>
+</li>
+<li>
+  <a href="comparison.html">Cross-Site Comparison</a>
+</li>
+<li>
+  <a href="methods.html">Methods &amp; Caveats</a>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+
+
+<h1 class="title toc-ignore">Viral Trails: Online Popularity,
+Recreation, and Environmental Conditions</h1>
+<h3 class="subtitle">Multi-Site Geospatial Explorer (Four-Site MVP)</h3>
+
+</div>
+
+
+<div class="scope-banner">
+<p><strong>Project Framing:</strong> <em>Viral Trails</em> examines
+three scientifically distinct domains across four popular U.S. outdoor
+destinations: <strong>(1) Online Popularity and Search Interest</strong>
+(U.S. Google Trends, 2020–2025), <strong>(2) Recreation &amp;
+Visitation</strong> (park-wide NPS IRMA visitation vs. trail-specific
+permits or trail counters), and <strong>(3) Environmental
+Conditions</strong> (Summer 2024 Landsat 9 NDVI where ecologically
+appropriate, and native-grid GridMET ERC as regional fire-weather
+context). Datasets are kept at their native spatial and temporal scales
+without implying causation.</p>
+</div>
+<div id="interactive-destination-overview-map" class="section level3">
+<h3>Interactive Destination Overview Map</h3>
+<p>Click any destination marker to view its managing agency, available
+data tiers, and a direct link to its dedicated explorer page.</p>
+<div id="htmlwidget-a591559dcb9f844a6ac0" style="width:100%;height:470px;" class="leaflet html-widget"></div>
+<script type="application/json" data-for="htmlwidget-a591559dcb9f844a6ac0">{"x":{"options":{"crs":{"crsClass":"L.CRS.EPSG3857","code":null,"proj4def":null,"projectedBounds":null,"options":{}}},"calls":[{"method":"addProviderTiles","args":["Esri.WorldTopoMap",null,"Topographic",{"errorTileUrl":"","noWrap":false,"detectRetina":false}]},{"method":"addProviderTiles","args":["Esri.WorldImagery",null,"Satellite Imagery",{"errorTileUrl":"","noWrap":false,"detectRetina":false}]},{"method":"addCircleMarkers","args":[[37.7459,37.2692,36.9958,36.8791],[-119.5332,-112.948,-112.0061,-111.5104],9,null,null,{"interactive":true,"className":"","stroke":true,"color":"#ffffff","weight":2,"opacity":0.5,"fill":true,"fillColor":["#2E7D32","#2E7D32","#1565C0","#D97706"],"fillOpacity":0.92},null,null,["<strong>Half Dome<\/strong> (CA)<br>Yosemite National Park &bull; National Park Service (NPS)<br><strong>Recreation Tier:<\/strong> NPS Park-Wide + Permit Lottery<br><strong>NDVI:<\/strong> Enabled (30 m)<br><a href='half_dome.html'>Open Destination Explorer &rarr;<\/a>","<strong>Angels Landing<\/strong> (UT)<br>Zion National Park &bull; National Park Service (NPS)<br><strong>Recreation Tier:<\/strong> NPS Park-Wide + Permit Lottery<br><strong>NDVI:<\/strong> Enabled (30 m)<br><a href='angels_landing.html'>Open Destination Explorer &rarr;<\/a>","<strong>The Wave (Coyote Buttes North)<\/strong> (AZ/UT)<br>Paria Canyon-Vermilion Cliffs Wilderness &bull; Bureau of Land Management (BLM)<br><strong>Recreation Tier:<\/strong> BLM Permit Only (64/day cap)<br><strong>NDVI:<\/strong> Excluded (Barren/Rock)<br><a href='the_wave.html'>Open Destination Explorer &rarr;<\/a>","<strong>Horseshoe Bend<\/strong> (AZ)<br>Glen Canyon National Recreation Area &bull; National Park Service (NPS) & City of Page<br><strong>Recreation Tier:<\/strong> NPS Park-Wide + Trail Counter<br><strong>NDVI:<\/strong> Excluded (Barren/Rock)<br><a href='horseshoe_bend.html'>Open Destination Explorer &rarr;<\/a>"],null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addLegend","args":[{"colors":["#1565C0","#2E7D32","#D97706"],"labels":["BLM Permit Only (64/day cap)","NPS Park-Wide + Permit Lottery","NPS Park-Wide + Trail Counter"],"na_color":null,"na_label":"NA","opacity":0.5,"position":"bottomright","type":"factor","title":"Recreation Data Tier","extra":null,"layerId":null,"className":"info legend","group":null}]},{"method":"addLayersControl","args":[["Topographic","Satellite Imagery"],[],{"collapsed":false,"autoZIndex":true,"position":"topright"}]}],"limits":{"lat":[36.8791,37.7459],"lng":[-119.5332,-111.5104]}},"evals":[],"jsHooks":[]}</script>
+<hr />
+</div>
+<div id="multi-scale-scope-data-limitations" class="section level3">
+<h3>Multi-Scale Scope &amp; Data Limitations</h3>
+<table>
+<colgroup>
+<col width="20%" />
+<col width="20%" />
+<col width="20%" />
+<col width="20%" />
+<col width="20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Domain</th>
+<th>Dataset &amp; Source</th>
+<th>Spatial Scale</th>
+<th>Temporal Coverage</th>
+<th>Key Limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Online Popularity &amp; Search Interest</strong></td>
+<td>Google Trends (single combined 4-term U.S. query)</td>
+<td>United States (national)</td>
+<td>Monthly, Jan 2020 – Dec 2025</td>
+<td>Measures <em>relative search interest (0–100)</em>, not social media
+engagement or physical visitation.</td>
+</tr>
+<tr class="even">
+<td><strong>Recreation (Park-Wide)</strong></td>
+<td>NPS IRMA Public Use Statistics (<code>YOSE</code>,
+<code>ZION</code>, <code>GLCA</code>)</td>
+<td>Whole park unit</td>
+<td>Monthly, 1979 – Oct 2026 <em>(2026 prelim.)</em></td>
+<td>Park-wide entries cannot be attributed to a single trail or
+overlook.</td>
+</tr>
+<tr class="odd">
+<td><strong>Recreation (Trail / Permit)</strong></td>
+<td>RIDB Historical Reservations (<code>FY22–FY25</code>) &amp; NPS GLCA
+Trail Counts</td>
+<td>Specific permit zone or trail counter</td>
+<td>Monthly / Seasonal (<code>2022–2025</code> RIDB;
+<code>2016–2026</code> HB)</td>
+<td>RIDB <code>LOTTERY_PERMIT</code> counts represent recorded lottery
+entries (not individual hikers); permit caps decouple demand from
+visitation.</td>
+</tr>
+<tr class="even">
+<td><strong>Environmental (NDVI)</strong></td>
+<td>Landsat 9 C2 L2 (<code>LANDSAT/LC09/C02/T1_L2</code>)</td>
+<td>30 m; destination corridor AOI</td>
+<td>Summer 2024 median (<code>Jun 1 – Sep 1</code>)</td>
+<td>Greenness only—not fuel moisture or fire risk. Excluded at The Wave
+&amp; Horseshoe Bend (barren sandstone/river).</td>
+</tr>
+<tr class="odd">
+<td><strong>Environmental (ERC)</strong></td>
+<td>GridMET (<code>IDAHO_EPSCOR/GRIDMET</code>, <code>erc</code> band,
+native grid)</td>
+<td>~4.6 km (<code>1/24°</code>; 2–6 native pixels per AOI)</td>
+<td>Monthly means, Jun – Aug 2024</td>
+<td>Regional fire-weather indicator only—not localized trail conditions
+or wildfire probability.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

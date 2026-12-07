@@ -1,0 +1,75 @@
+.main-container {
+  max-width: 1180px !important;
+  padding-top: 16px;
+  padding-bottom: 36px;
+}
+
+.scope-banner {
+  background-color: #f4f7fa;
+  border-left: 4px solid #1565C0;
+  padding: 12px 16px;
+  margin-bottom: 18px;
+  border-radius: 4px;
+  font-size: 0.96em;
+}
+
+.caution-note {
+  background-color: #fffaf0;
+  border-left: 4px solid #d97706;
+  padding: 10px 14px;
+  font-size: 0.91em;
+  margin-top: 10px;
+  margin-bottom: 14px;
+  border-radius: 4px;
+}
+
+.excluded-note {
+  background-color: #f8f9fa;
+  border-left: 4px solid #6c757d;
+  padding: 10px 14px;
+  font-size: 0.92em;
+  margin-top: 10px;
+  margin-bottom: 14px;
+  border-radius: 4px;
+}
+
+.card-box {
+  border: 1px solid #dce3ea;
+  border-radius: 6px;
+  padding: 14px 16px;
+  background-color: #ffffff;
+  margin-bottom: 18px;
+}
+
+.metric-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 10px 0 12px 0;
+}
+
+.metric-pill {
+  background-color: #eef4fb;
+  border: 1px solid #c9dcf2;
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-size: 0.90em;
+}
+
+.grid-two {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+  gap: 18px;
+  margin-top: 10px;
+}
+
+.main-container table {
+  font-size: 0.94em;
+  line-height: 1.4;
+}
+
+.main-container table th,
+.main-container table td {
+  padding: 8px 10px !important;
+  vertical-align: top;
+}

@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+
+
+<title>Methods, Data Sources, and Limitations</title>
+
+<script src="site_libs/header-attrs-2.32/header-attrs.js"></script>
+<script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/flatly.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+<link href="site_libs/highlightjs-9.12.0/default.css" rel="stylesheet" />
+<script src="site_libs/highlightjs-9.12.0/highlight.js"></script>
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+<style type="text/css">code{white-space: pre;}</style>
+<script type="text/javascript">
+if (window.hljs) {
+  hljs.configure({languages: []});
+  hljs.initHighlightingOnLoad();
+  if (document.readyState && document.readyState === "complete") {
+    window.setTimeout(function() { hljs.initHighlighting(); }, 0);
+  }
+}
+</script>
+
+
+
+
+
+
+<link rel="stylesheet" href="styles.css" type="text/css" />
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+
+
+<div class="navbar navbar-default  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">Viral Trails</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li>
+  <a href="index.html">Overview</a>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Destinations
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="half_dome.html">Half Dome (Yosemite NP, CA)</a>
+    </li>
+    <li>
+      <a href="angels_landing.html">Angels Landing (Zion NP, UT)</a>
+    </li>
+    <li>
+      <a href="the_wave.html">The Wave (Coyote Buttes North, AZ/UT)</a>
+    </li>
+    <li>
+      <a href="horseshoe_bend.html">Horseshoe Bend (Glen Canyon NRA, AZ)</a>
+    </li>
+  </ul>
+</li>
+<li>
+  <a href="comparison.html">Cross-Site Comparison</a>
+</li>
+<li>
+  <a href="methods.html">Methods &amp; Caveats</a>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+
+
+<h1 class="title toc-ignore">Methods, Data Sources, and Limitations</h1>
+<h3 class="subtitle">Scientific Scope and Reproducibility
+Documentation</h3>
+
+</div>
+
+
+<div class="scope-banner">
+<p><strong>Non-Causal Exploratory Design:</strong> This website presents
+environmental, recreational, and search-interest datasets side by side
+at their native spatial and temporal scales. No causal relationship is
+claimed between online search interest, physical visitation, and
+environmental conditions.</p>
+</div>
+<div id="data-sources-processing-summary" class="section level3">
+<h3>1. Data Sources &amp; Processing Summary</h3>
+<table>
+<colgroup>
+<col width="20%" />
+<col width="20%" />
+<col width="20%" />
+<col width="20%" />
+<col width="20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Dataset</th>
+<th>Source</th>
+<th>Spatial Resolution / Scope</th>
+<th>Temporal Coverage</th>
+<th>Processing Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Google Trends</strong></td>
+<td>Google Trends Web CSV Export</td>
+<td>United States (national)</td>
+<td>Monthly, Jan 2020 – Dec 2025</td>
+<td>Single combined 4-term query (<code>Half Dome</code>,
+<code>Angels Landing</code>, <code>The Wave Arizona</code>,
+<code>Horseshoe Bend</code>) so values share one 0–100 scale.</td>
+</tr>
+<tr class="even">
+<td><strong>Park-Wide Visitation</strong></td>
+<td>NPS IRMA Public Use Statistics</td>
+<td>Whole park unit (<code>YOSE</code>, <code>ZION</code>,
+<code>GLCA</code>)</td>
+<td>Monthly, 1979 – Oct 2026 <em>(2026 prelim.)</em></td>
+<td>Cleaned without interpolation; Nov–Dec 2026 remain blank/NA.</td>
+</tr>
+<tr class="odd">
+<td><strong>Horseshoe Bend Trail Counts</strong></td>
+<td>NPS IRMA GLCA Traffic Counts
+(<code>TRAIL COUNT AT HORSESHOE BEND</code>)</td>
+<td>Horseshoe Bend trail counter</td>
+<td>Monthly, 2016 – Oct 2026</td>
+<td>Kept strictly separate from Glen Canyon NRA park-wide counts; 2016
+missing months (all except Aug 2016) and Nov–Dec 2026 preserved as
+NA.</td>
+</tr>
+<tr class="even">
+<td><strong>Permit &amp; Lottery Records</strong></td>
+<td>Recreation.gov / RIDB Historical Reservations
+(<code>FY2022–FY2025</code>)</td>
+<td>Permit zone (<code>234652</code>, <code>4675310/24/25/26</code>,
+<code>274309</code>, <code>4251909</code>)</td>
+<td>Calendarized by <code>startdate</code> (<code>2022–2025</code>)</td>
+<td>Keeps <code>LOTTERY_PERMIT</code> (recorded lottery entries),
+<code>PERMIT</code> (issued permits), and
+<code>sum(numberofpeople)</code> strictly separate; missing
+<code>numberofpeople</code> counts retained. Angels Landing FY22 is
+partial (pilot began Apr 2022).</td>
+</tr>
+<tr class="odd">
+<td><strong>Vegetation Greenness (NDVI)</strong></td>
+<td>Landsat 9 C2 L2 (<code>LANDSAT/LC09/C02/T1_L2</code>)</td>
+<td>30 m; destination corridor AOI</td>
+<td>Summer 2024 median (<code>Jun 1 – Sep 1</code>)</td>
+<td>Cloud/shadow masked (<code>QA_PIXEL</code> bits 3 &amp; 4). Enabled
+for Half Dome &amp; Angels Landing; excluded for The Wave &amp;
+Horseshoe Bend (barren sandstone/river).</td>
+</tr>
+<tr class="even">
+<td><strong>Regional Fire-Weather (ERC)</strong></td>
+<td>GridMET (<code>IDAHO_EPSCOR/GRIDMET</code>, <code>erc</code>
+band)</td>
+<td>Native <code>1/24°</code> (~4,638.3 m; 2–6 pixels per AOI)</td>
+<td>Monthly means, Jun – Aug 2024</td>
+<td>Uses <code>setDefaultProjection(native_proj)</code> in Google Earth
+Engine to preserve GridMET’s native affine transform rather than
+resampling to an <code>(0, 0)</code>-anchored grid.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+</div>
+<div id="key-methodological-caveats" class="section level3">
+<h3>2. Key Methodological Caveats</h3>
+<ol style="list-style-type: decimal">
+<li><strong>Google Trends ≠ Visitation or Social Media:</strong> Google
+Trends measures <em>relative search interest</em> (0–100), not physical
+visits, and is not a substitute for Instagram/TikTok engagement (which
+is excluded due to Meta API historical restrictions).</li>
+<li><strong>NDVI ≠ Fuel Moisture or Wildfire Risk:</strong> Low NDVI
+values on Half Dome (<code>0.0680</code> at summit) and Angels Landing
+(<code>0.1789</code> at summit) reflect exposed granite and sandstone
+cliffs, not vegetation stress or fire danger.</li>
+<li><strong>ERC ≠ Local Trail Conditions or Fire Probability:</strong>
+GridMET’s ~4.6 km native grid is coarser than trail corridors (only 2
+native pixels intersect Half Dome’s AOI; 4 at Angels Landing; 6 at The
+Wave and Horseshoe Bend). ERC is strictly a regional NFDRS fire-weather
+indicator.</li>
+<li><strong>Baseline Preservation:</strong> The original GIST 250
+Yosemite Valley prototype in <code>GIST250_proj/</code> remains
+completely untouched and separate from the Half Dome corridor
+analysis.</li>
+</ol>
+<hr />
+<details>
+<summary>
+<strong>Appendix: Reproducible Pipeline Scripts</strong>
+</summary>
+<ul>
+<li><code>scripts/00_utils.R</code> — YAML config loader, read-only
+baseline path resolver, and AOI validation guards.</li>
+<li><code>scripts/02_ndvi_workflow.R</code> &amp;
+<code>scripts/02b_export_ndvi_geotiffs.R</code> — Parameterized GEE
+Landsat 9 C2 L2 NDVI extraction and GeoTIFF export.</li>
+<li><code>scripts/03_erc_workflow.R</code> &amp;
+<code>scripts/05b_run_mvp_erc_native.R</code> — Native-projection
+(<code>setDefaultProjection</code>) GridMET monthly ERC extraction.</li>
+<li><code>scripts/04b_extract_ridb_permits.py</code> &amp;
+<code>scripts/04c_prepare_ridb_website_data.py</code> — FY2022–FY2025
+RIDB permit filtering and calendarization by
+<code>startdate</code>.</li>
+<li><code>scripts/04d_integrate_trends_and_irma.py</code> — Google
+Trends and NPS IRMA standardization without interpolation.</li>
+<li><code>scripts/06_validate_yosemite.R</code> — 17/17 automated
+regression checks against <code>GIST250_proj/</code>.</li>
+<li><code>scripts/07_build_site.R</code> — Multi-page R Markdown static
+site builder (<code>website/</code> → <code>docs/</code>).</li>
+</ul>
+</details>
+</div>
+
+
+
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
